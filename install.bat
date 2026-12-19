@@ -6,8 +6,8 @@ rem Every step stops with a clear message instead of closing the window.
 cd /d "%~dp0"
 set PYTHONUTF8=1
 
-if not exist "requirements.txt" goto :notextracted
-if not exist "lab\setup.py" goto :notextracted
+if not exist "backend\requirements.txt" goto :notextracted
+if not exist "backend\lab\setup.py" goto :notextracted
 
 rem --- find a real Python 3.10+ (the "python" Microsoft Store shortcut is not one) ---
 set "PY="
@@ -29,14 +29,17 @@ if not exist ".venv\Scripts\python.exe" goto :fail
 echo.
 echo [2/4] Installing the libraries (numpy, pandas, tzdata, websocket-client)...
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check --upgrade pip
-".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt
+".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r backend\requirements.txt
 if errorlevel 1 goto :fail
 
 echo.
 echo [3/4] Downloading price history and running the backtest (10-20 min, keep this window open)...
-if not exist data mkdir data
-".venv\Scripts\python.exe" -m lab.setup
-if errorlevel 1 goto :fail
+if not exist "backend\data" mkdir "backend\data"
+pushd backend
+"..\.venv\Scripts\python.exe" -m lab.setup
+set "SETUP_EXIT=%ERRORLEVEL%"
+popd
+if not "%SETUP_EXIT%"=="0" goto :fail
 
 echo.
 echo [4/4] Installed. Start it any time by double-clicking run.bat

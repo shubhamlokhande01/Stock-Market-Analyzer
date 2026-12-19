@@ -84,9 +84,18 @@ that can slow down. The app only reads market data; it never places orders.
 4. In Market Lab, click **Your own Angel One API** at the top, paste the API key, client code, MPIN and TOTP secret, and click **Test & save**.
 
 **Your keys are safe:** they are checked with a real Angel One login before anything is saved, and then stored only
-on your computer in `data/settings.json`. They are sent to one place, Angel One's own login server; the page never
-shows them again; the `data` folder is never uploaded to GitHub. Switch back to free data or delete your keys from the
+on your computer in `backend/data/settings.json`. They are sent to one place, Angel One's own login server; the page never
+shows them again; the `backend/data` folder is never uploaded to GitHub. Switch back to free data or delete your keys from the
 same panel at any time.
+
+## Project structure
+
+- `frontend/` contains the browser pages.
+- `backend/` contains the Python API, market-data workers, dependencies, and local `data/`.
+- `install.bat` / `install.sh` and `run.bat` / `run.sh` stay at the repository root and use this layout.
+
+For separate hosting, deploy `frontend/` as the static site and `backend/` as the Python service. The frontend's `/api`
+requests must be routed to the backend by your hosting provider.
 
 ## What's inside
 - **Smart Money:** every F&O stock's move since the open, the waterfall of strongest and weakest stocks, sector chips,
@@ -125,14 +134,15 @@ backtest. It takes 10-20 minutes the first time.
 - Windows: double-click `run.bat`
 
 Then open **http://localhost:8810** (it opens by itself). Keep the window running while you use it.
-Refresh the data and backtest any time with `.venv/bin/python -m lab.setup` (Windows: `.venv\Scripts\python -m lab.setup`).
+Refresh the data and backtest any time with `(cd backend && ../.venv/bin/python -m lab.setup)` (Windows:
+`cd backend && ..\.venv\Scripts\python -m lab.setup`).
 
 ## Data sources
 NSE's public website (index members, quotes, company filings), Yahoo Finance (price history), Google News RSS
 (headlines) and Wikipedia (company summaries), each fetched politely from your own computer for your own use. Optional: Angel One SmartAPI market data with **your own** keys (see Live prices above). Check each source's terms before using the data for anything else.
 
 ## Updating from an older version
-Download the new ZIP, extract it, copy your old `data` folder into the new folder (keeps your history, backtest and
+Download the new ZIP, extract it, copy your old `data` folder into `backend` (as `backend/data`; keeps your history, backtest and
 saved keys), then run `install.bat` (Windows) or `bash install.sh` (Mac) once: the new version needs one more library.
 
 ## License

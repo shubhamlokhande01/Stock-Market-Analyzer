@@ -13,7 +13,9 @@ if not exist ".venv\Scripts\python.exe" (
 )
 rem open the browser a few seconds later, once the server is up
 start "" /min cmd /c "timeout /t 6 /nobreak >nul & start http://localhost:8810"
-".venv\Scripts\python.exe" -u app.py
+pushd backend
+"..\.venv\Scripts\python.exe" -u app.py
+popd
 echo.
 echo  Market Lab stopped. If you see an error above, run install.bat again, then run.bat.
 echo.
